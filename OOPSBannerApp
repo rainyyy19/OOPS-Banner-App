@@ -1,0 +1,18 @@
+public class OOPSBannerApp {
+    public static void main(String[] args) {
+
+        String[] bannerParts = new String[7];
+
+        bannerParts[0] = "  *****     *****     *****      *****  ";
+        bannerParts[1] = " *     *   *     *   *     *    *     * ";
+        bannerParts[2] = " *     *   *     *   *     *    *       ";
+        bannerParts[3] = " *     *   *     *   *****       *****  ";
+        bannerParts[4] = " *     *   *     *   *                * ";
+        bannerParts[5] = " *     *   *     *   *          *     * ";
+        bannerParts[6] = "  *****     *****    *           *****  ";
+
+        for (String line : bannerParts) {
+            System.out.println(line);
+        }
+    }
+}
