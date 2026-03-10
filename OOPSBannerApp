@@ -1,18 +1,77 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class OOPSBannerApp {
+
+    
+    public static Map<Character, String[]> createCharacterPatternMap() {
+
+        Map<Character, String[]> charMap = new HashMap<>();
+
+        
+        String[] O = {
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+        };
+
+        
+        String[] P = {
+                "**** ",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    "
+        };
+
+        // Pattern for S
+        String[] S = {
+                " ****",
+                "*    ",
+                " *** ",
+                "    *",
+                "**** "
+        };
+
+        
+        charMap.put('O', O);
+        charMap.put('P', P);
+        charMap.put('S', S);
+
+        return charMap;
+    }
+
+    
+    public static void renderBanner(String message, Map<Character, String[]> charMap) {
+
+        int rows = 5;
+
+        for (int i = 0; i < rows; i++) {
+
+            StringBuilder lineBuilder = new StringBuilder();
+
+            for (char c : message.toCharArray()) {
+
+                String[] pattern = charMap.get(c);
+
+                if (pattern != null) {
+                    lineBuilder.append(pattern[i]).append("  ");
+                }
+            }
+
+            System.out.println(lineBuilder.toString());
+        }
+    }
+
+    
     public static void main(String[] args) {
 
-        String[] bannerParts = new String[7];
+        Map<Character, String[]> charMap = createCharacterPatternMap();
 
-        bannerParts[0] = "  *****     *****     *****      *****  ";
-        bannerParts[1] = " *     *   *     *   *     *    *     * ";
-        bannerParts[2] = " *     *   *     *   *     *    *       ";
-        bannerParts[3] = " *     *   *     *   *****       *****  ";
-        bannerParts[4] = " *     *   *     *   *                * ";
-        bannerParts[5] = " *     *   *     *   *          *     * ";
-        bannerParts[6] = "  *****     *****    *           *****  ";
+        String message = "OOPS";
 
-        for (String line : bannerParts) {
-            System.out.println(line);
-        }
+        renderBanner(message, charMap);
     }
 }
